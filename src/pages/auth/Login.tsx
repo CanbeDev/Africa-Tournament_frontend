@@ -76,6 +76,34 @@ const Login = () => {
       return;
     }
 
+    // Validate password strength
+    if (signupPassword.length < 8) {
+      toast({
+        title: "Password too short",
+        description: "Password must be at least 8 characters",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!/[A-Z]/.test(signupPassword)) {
+      toast({
+        title: "Password too weak",
+        description: "Password must include at least one uppercase letter",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    if (!/[0-9]/.test(signupPassword)) {
+      toast({
+        title: "Password too weak",
+        description: "Password must include at least one number",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {

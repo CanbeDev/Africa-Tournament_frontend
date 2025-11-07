@@ -47,8 +47,19 @@ const Register = () => {
       return;
     }
 
-    if (formData.password.length < 6) {
-      toast.error("Password must be at least 6 characters");
+    // Validate password strength
+    if (formData.password.length < 8) {
+      toast.error("Password must be at least 8 characters");
+      return;
+    }
+    
+    if (!/[A-Z]/.test(formData.password)) {
+      toast.error("Password must include at least one uppercase letter");
+      return;
+    }
+    
+    if (!/[0-9]/.test(formData.password)) {
+      toast.error("Password must include at least one number");
       return;
     }
 
@@ -262,11 +273,14 @@ const Register = () => {
                   <Input
                     id="password"
                     type="password"
-                    placeholder="Enter your password (min 6 characters)"
+                    placeholder="Min 8 characters, 1 uppercase, 1 number"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     className="bg-background/50"
                   />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Password must be at least 8 characters and include uppercase letters and numbers
+                  </p>
                 </div>
 
                 {/* Submit Button */}
