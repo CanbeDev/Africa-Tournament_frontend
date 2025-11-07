@@ -1,0 +1,95 @@
+@layer components {
+  .nav-link {
+    @apply text-sm font-medium transition-smooth hover:text-primary;
+  }
+
+  .nav-link-mobile {
+    @apply text-base py-2 px-4 w-full hover:bg-accent rounded-md;
+  }
+
+  .mobile-menu {
+    @apply fixed inset-0 z-50 bg-background/80 backdrop-blur-sm md:hidden;
+  }
+
+  .mobile-menu-content {
+    @apply fixed inset-y-0 left-0 z-50 h-full w-3/4 bg-background p-6 shadow-lg;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/80;
+  }
+
+  .transition-smooth {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  /* Responsive containers */
+  .container-responsive {
+    @apply w-full mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
+  }
+
+  /* Responsive grids */
+  .grid-responsive {
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4;
+  }
+
+  /* Responsive text */
+  .text-responsive {
+    @apply text-sm sm:text-base md:text-lg;
+  }
+
+  /* Responsive headings */
+  .heading-responsive {
+    @apply text-xl sm:text-2xl md:text-3xl font-bold;
+  }
+
+  /* Responsive padding */
+  .padding-responsive {
+    @apply p-4 sm:p-6 md:p-8;
+  }
+
+  /* Responsive margins */
+  .margin-responsive {
+    @apply m-4 sm:m-6 md:m-8;
+  }
+
+  /* Responsive flexbox layouts */
+  .flex-responsive {
+    @apply flex flex-col md:flex-row gap-4;
+  }
+
+  /* Responsive buttons */
+  .button-responsive {
+    @apply px-3 py-2 sm:px-4 sm:py-2 md:px-6 md:py-3 text-sm sm:text-base;
+  }
+
+  /* Card layouts */
+  .card-responsive {
+    @apply rounded-lg shadow-md p-4 sm:p-6 bg-card;
+  }
+
+  /* Form elements */
+  .form-input-responsive {
+    @apply w-full p-2 sm:p-3 rounded-md border border-input;
+  }
+
+  /* Tables */
+  .table-responsive {
+    @apply w-full overflow-x-auto;
+  }
+
+  /* Navigation items */
+  .nav-item-responsive {
+    @apply px-2 py-1 sm:px-3 sm:py-2 text-sm sm:text-base;
+  }
+
+  /* Images */
+  .image-responsive {
+    @apply w-full h-auto object-cover;
+  }
+
+  /* Lists */
+  .list-responsive {
+    @apply space-y-2 sm:space-y-3 md:space-y-4;
+  }
+}
